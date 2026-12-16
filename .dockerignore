@@ -1,8 +1,9 @@
-.terraform/
-*.tfstate
-*.tfstate.*
-*.tfvars.backup
-.terraform.lock.hcl
-.env
-__pycache__/
+.git
+.gitlab
+__pycache__
 *.pyc
+.venv
+venv
+.env
+terraform/
+kubernetes/
