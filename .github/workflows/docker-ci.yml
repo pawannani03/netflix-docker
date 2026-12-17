@@ -1,61 +1,36 @@
 
-name: Netflix CI Pipeline
+name: Netflix Docker CI
 
 on:
   push:
     branches:
-      - main
-
+      - master
+      - "feature/**"
   pull_request:
     branches:
-      - main
+      - master
 
 jobs:
   validate:
-    name: Validate and Build Docker Image
     runs-on: ubuntu-latest
 
     steps:
-      # Step 1: Checkout source code
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      # Step 2: Verify files
-      - name: Check project structure
-        run: |
-          pwd
-          ls -la
-          test -f app.py
-          test -f req.txt
-          test -f Dockerfile
-          test -d templates
-          test -d static
-          test -f templates/index.html
-          test -f static/css/style.css
-          test -f static/js/script.js
-
-      # Step 3: Setup Python
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
-      # Step 4: Install dependencies
       - name: Install dependencies
         run: |
-          pip install -r req.txt
+          pip install -r app/requirements.txt
 
-      # Step 5: Python syntax validation
       - name: Validate Python
         run: |
-          python -m py_compile app.py
+          python -m compileall -q app
 
-      # Step 6: Build Docker image
       - name: Build Docker image
         run: |
-          docker build --no-cache -t netflix-app:test .
-
-      # Step 7: Verify Docker image
-      - name: Verify Docker image
-        run: |
-          docker images netflix-app:test
+          docker build -t netflix-app:test .
