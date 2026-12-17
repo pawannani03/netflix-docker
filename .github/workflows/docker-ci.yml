@@ -4,12 +4,12 @@ name: Netflix Docker CI
 on:
   push:
     branches:
-      - main
+      - master
       - "feature/**"
       - ci-test
   pull_request:
     branches:
-      - main
+      - master
 
 jobs:
   validate:
