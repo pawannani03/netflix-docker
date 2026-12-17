@@ -1,9 +1,11 @@
 .git
+.github
 .gitlab
+.terraform
 __pycache__
 *.pyc
-.venv
-venv
+*.log
 .env
-terraform/
-kubernetes/
+venv
+.venv
+node_modules
